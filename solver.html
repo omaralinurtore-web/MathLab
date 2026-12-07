@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Шешуші — MathLAB</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="bg"></canvas><div id="glow"></div>
+<header><nav><a class="logo" href="index.html">∑ MathLAB</a><a class="l" href="index.html">Басты бет</a><a class="l" href="theory.html">Теория</a><a class="l" href="graphs.html">Графиктер</a><a class="l" href="calc.html">Калькулятор</a><a class="l on" href="solver.html">Шешуші</a><a class="l" href="labs.html">Тәжірибелер</a><a class="l" href="fractal.html">Фрактал</a><a class="l" href="quiz.html">Викторина</a><a class="l" href="team.html">Команда</a><span class="tag" id="xp"></span><button class="g" id="th" aria-label="Тақырыпты ауыстыру">🌓</button></nav></header>
+<main>
+<h1>🧠 Қадам-қадаммен шешуші</h1><p style="color:var(--mu)">Жауаппен қоса шешу жолын көрсетеді, сондықтан үйренуге де көмектеседі.</p>
+<p><button data-t="pq">Квадрат теңдеу</button> <button class="g" data-t="ps">Теңдеулер жүйесі</button> <button class="g" data-t="pn">ЕҮОБ / ЕКОЕ</button></p>
+<section class="card pn" id="pq"><h3>ax² + bx + c = 0</h3><div class="grid"><div><label for="qa">a</label><input id="qa" type="number" value="1"></div><div><label for="qb">b</label><input id="qb" type="number" value="-3"></div><div><label for="qc">c</label><input id="qc" type="number" value="-4"></div></div><p><button id="qg">Шешу</button></p><div id="qo"></div></section>
+<section class="card pn" id="ps" hidden><h3>a₁x + b₁y = c₁ ; a₂x + b₂y = c₂</h3><div class="grid"><div><label>a₁ b₁ c₁</label><input id="s1" value="2 1 5"></div><div><label>a₂ b₂ c₂</label><input id="s2" value="1 -1 1"></div></div><p><button id="sg">Шешу</button></p><div id="so"></div></section>
+<section class="card pn" id="pn" hidden><h3>Екі натурал сан</h3><div class="grid"><div><label for="nm">m</label><input id="nm" type="number" value="84"></div><div><label for="nn">n</label><input id="nn" type="number" value="36"></div></div><p><button id="ng">Есепте</button></p><div id="no"></div></section>
+</main>
+<footer><p>© 2026 MathLAB · Математика виртуал зертханасы · Веб-дизайн тобы</p></footer>
+<div id="toast"></div><script src="js/app.js"></script>
+<script>
+
+$$('[data-t]').forEach(b=>b.onclick=()=>{$$('[data-t]').forEach(x=>x.classList.add('g'));b.classList.remove('g');$$('.pn').forEach(p=>p.hidden=p.id!=b.dataset.t)});
+const R=v=>+v.toFixed(6),S=t=>`<div class="step">${t}</div>`;
+$('#qg').onclick=()=>{const a=+$('#qa').value,b=+$('#qb').value,c=+$('#qc').value;let h='';
+if(!a)h=S('a ≠ 0 болуы керек, әйтпесе теңдеу сызықтық.');else{const D=b*b-4*a*c;h=S(`1) D = b² − 4ac = ${b}² − 4·${a}·${c} = <b>${D}</b>`);
+if(D>0){const s=Math.sqrt(D);h+=S('2) D > 0 → екі түбір бар')+S(`x₁ = (−${b} + √${D}) / ${2*a} = <b>${R((-b+s)/(2*a))}</b>`)+S(`x₂ = (−${b} − √${D}) / ${2*a} = <b>${R((-b-s)/(2*a))}</b>`)}
+else if(D==0)h+=S('2) D = 0 → бір түбір')+S(`x = −b/2a = <b>${R(-b/(2*a))}</b>`);
+else h+=S('2) D < 0 → нақты түбір жоқ, кешен түбірлер')+S(`x = ${R(-b/(2*a))} ± ${R(Math.sqrt(-D)/(2*a))}i`);
+const xv=-b/(2*a);h+=S(`Параболаның төбесі: (${R(xv)}; ${R(a*xv*xv+b*xv+c)})`)+`<p><a class="btn g" href="graphs.html?f1=${encodeURIComponent(`${a}*x^2+${b}*x+${c}`)}">Графикте көру</a></p>`;addXP(5,'квадрат теңдеу')}
+$('#qo').innerHTML=h};
+$('#sg').onclick=()=>{const[a1,b1,c1]=$('#s1').value.split(/\s+/).map(Number),[a2,b2,c2]=$('#s2').value.split(/\s+/).map(Number),d=a1*b2-a2*b1;let h=S(`Δ = ${a1}·${b2} − ${a2}·${b1} = <b>${d}</b>`);
+if(!d)h+=S('Δ = 0 → жалғыз шешім жоқ (түзулер параллель немесе беттеседі)');else{const dx=c1*b2-c2*b1,dy=a1*c2-a2*c1;h+=S(`Δx = ${dx}, Δy = ${dy}`)+S(`x = Δx/Δ = <b>${R(dx/d)}</b>, y = Δy/Δ = <b>${R(dy/d)}</b>`)}
+$('#so').innerHTML=h};
+function fac(n){const r=[];for(let p=2;p*p<=n;p++)while(n%p==0){r.push(p);n/=p}if(n>1)r.push(n);return r}
+$('#ng').onclick=()=>{let m=Math.floor(+$('#nm').value),n=Math.floor(+$('#nn').value);if(!(m>0&&n>0&&m<1e12&&n<1e12)){$('#no').innerHTML=S('1-ден 10¹²-ге дейінгі натурал сандар жаз');return}
+let a=m,b=n,h=S(`${m} = ${fac(m).join(' · ')}${fac(m).length==1?' (жай сан)':''}`)+S(`${n} = ${fac(n).join(' · ')}${fac(n).length==1?' (жай сан)':''}`)+'<h3>Евклид алгоритмі</h3>';
+while(b){h+=S(`${a} = ${Math.floor(a/b)}·${b} + ${a%b}`);[a,b]=[b,a%b]}h+=S(`ЕҮОБ = <b>${a}</b>`)+S(`ЕКОЕ = m·n / ЕҮОБ = <b>${m/a*n}</b>`);$('#no').innerHTML=h;addXP(5,'Евклид алгоритмі')};
+
+</script></body></html>

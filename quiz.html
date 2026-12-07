@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Викторина — MathLAB</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="bg"></canvas><div id="glow"></div>
+<header><nav><a class="logo" href="index.html">∑ MathLAB</a><a class="l" href="index.html">Басты бет</a><a class="l" href="theory.html">Теория</a><a class="l" href="graphs.html">Графиктер</a><a class="l" href="calc.html">Калькулятор</a><a class="l" href="solver.html">Шешуші</a><a class="l" href="labs.html">Тәжірибелер</a><a class="l" href="fractal.html">Фрактал</a><a class="l on" href="quiz.html">Викторина</a><a class="l" href="team.html">Команда</a><span class="tag" id="xp"></span><button class="g" id="th" aria-label="Тақырыпты ауыстыру">🌓</button></nav></header>
+<main>
+<h1>🎯 Математика викторинасы</h1><div class="card" id="qa" style="max-width:720px;margin:auto"><h2 style="margin-top:0">10 сұрақ, әрқайсысына 20 секунд</h2><p>Жылдам жауап берсең, ұпай көп. Қатарынан дұрыс жауап серия береді.</p><button id="go">Бастау</button></div></main>
+<footer><p>© 2026 MathLAB · Математика виртуал зертханасы · Веб-дизайн тобы</p></footer>
+<div id="toast"></div><script src="js/app.js"></script>
+<script>
+
+const Q=[['π санының жуық мәні қандай?',['3.14','2.71','1.61','4.13'],0,'π ≈ 3.14159'],
+['√144 неге тең?',['11','12','14','13'],1,'12·12 = 144'],
+['sin 30° неге тең?',['1','√3/2','0.5','0'],2,'Кестелік мән: 1/2'],
+['(x²)′ неге тең?',['x','2x','x²','2'],1,'(xⁿ)′ = n·xⁿ⁻¹'],
+['∫2x dx = ?',['x² + C','2x² + C','x + C','2 + C'],0,'Туындысы 2x болатын функция'],
+['5! неге тең?',['25','60','120','720'],2,'5·4·3·2·1'],
+['Үшбұрыштың ішкі бұрыштарының қосындысы?',['90°','180°','270°','360°'],1,'Евклид геометриясында әрқашан 180°'],
+['log₂ 8 неге тең?',['2','3','4','8'],1,'2³ = 8'],
+['D < 0 болса квадрат теңдеуде не болады?',['Екі түбір','Бір түбір','Нақты түбір жоқ','Шексіз түбір'],2,'D = b²−4ac теріс'],
+['a₁=3, d=4 болса, a₅ неге тең?',['19','23','15','20'],0,'3 + 4·4 = 19'],
+['200-дің 15%-ы неше?',['15','20','30','35'],2,'200·0.15 = 30'],
+['C(5,2) неге тең?',['5','10','20','25'],1,'5!/(2!·3!) = 10'],
+['Радиусы 3 дөңгелектің ауданы?',['6π','9π','3π','12π'],1,'S = πr² = 9π'],
+['2¹⁰ неге тең?',['512','1000','1024','2048'],2,'Екінің дәрежелері: 1024']];
+let qs,i,sc,st,bs,tm,left,lock;
+function start(){qs=[...Q].sort(()=>Math.random()-.5).slice(0,10);i=sc=st=bs=0;show()}
+function show(){if(i>=qs.length)return end();const q=qs[i],o=q[1].map((t,j)=>[t,j]).sort(()=>Math.random()-.5);left=20;lock=0;
+$('#qa').innerHTML=`<p>${i+1}/10 · 🔥 серия ${st} · ⭐ ${sc}</p><h2 style="margin-top:0">${q[0]}</h2><div class="bar"><i id="br"></i></div>`+o.map(([t,j])=>`<button class="g opt" data-j="${j}" style="display:block;width:100%;margin:8px 0;text-align:left">${t}</button>`).join('')+'<p id="fb"></p>';
+$$('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.j));clearInterval(tm);tm=setInterval(()=>{left-=.1;$('#br').style.width=left/20*100+'%';if(left<=0)pick(-1)},100)}
+function pick(j){if(lock)return;lock=1;clearInterval(tm);const q=qs[i],ok=j==q[2];
+$$('.opt').forEach(b=>{b.disabled=1;if(+b.dataset.j==q[2]){b.style.background='var(--ok)';b.style.color='#06281a'}else if(+b.dataset.j==j){b.style.background='var(--c)'}});
+if(ok){sc+=10+Math.round(left/2);st++;bs=Math.max(bs,st)}else st=0;
+$('#fb').innerHTML=(ok?'✅ Дұрыс! ':j<0?'⏰ Уақыт бітті. ':'❌ Қате. ')+q[3];i++;setTimeout(show,1900)}
+function end(){const x=Math.round(sc/10)+bs*2;let best=0;try{best=+localStorage.best||0;if(sc>best){best=sc;localStorage.best=sc}}catch{}
+$('#qa').innerHTML=`<h2 style="margin-top:0">Нәтиже: ${sc} ұпай</h2><p>Ең ұзақ серия: ${bs} · Рекорд: ${best}</p><p>${sc>=140?'🏆 Керемет, нағыз математик!':sc>=80?'👍 Жақсы нәтиже, тағы бір рет көр.':'📖 Теория бөлімін қарап, қайта көр.'}</p><button id="go2">Қайта ойнау</button>`;
+$('#go2').onclick=start;addXP(x,'викторина');if(sc>=140)confetti()}
+$('#go').onclick=start;
+
+</script></body></html>

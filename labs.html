@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тәжірибелер — MathLAB</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="bg"></canvas><div id="glow"></div>
+<header><nav><a class="logo" href="index.html">∑ MathLAB</a><a class="l" href="index.html">Басты бет</a><a class="l" href="theory.html">Теория</a><a class="l" href="graphs.html">Графиктер</a><a class="l" href="calc.html">Калькулятор</a><a class="l" href="solver.html">Шешуші</a><a class="l on" href="labs.html">Тәжірибелер</a><a class="l" href="fractal.html">Фрактал</a><a class="l" href="quiz.html">Викторина</a><a class="l" href="team.html">Команда</a><span class="tag" id="xp"></span><button class="g" id="th" aria-label="Тақырыпты ауыстыру">🌓</button></nav></header>
+<main>
+<h1>🔬 Зертханалық жұмыстар</h1><p style="color:var(--mu)">Үш тәжірибені өзің іске қосып, математика заңдарын көзбен көр.</p>
+<div class="grid">
+<article class="card rv"><h3>1. Монте-Карло: π санын кездейсоқ нүктелермен табу</h3><canvas id="mc" width="320" height="320"></canvas><p><button id="mb">▶ Бастау</button></p><p id="mr"></p>
+<p><b>Мақсаты:</b> π-ді кездейсоқтық арқылы бағалау.</p><p><b>Құралдары:</b> Math.random(), canvas.</p><p><b>Барысы:</b> шаршыға нүктелер лақтырамыз; x²+y²&lt;1 болса, ол ширек шеңбердің ішінде.</p><p><b>Қорытынды:</b> π ≈ 4·(ішкі нүктелер / барлығы). Нүкте көп болса, қате азаяды.</p></article>
+<article class="card rv"><h3>2. Күнбағыс: алтын бұрыш</h3><canvas id="sf" width="320" height="320"></canvas><label for="ang">Бұрыш: <b id="av2"></b></label><input id="ang" type="range" min="130" max="145" step="0.001" value="137.508"><p><button id="gl">Алтын бұрыш 137.508°</button></p>
+<p><b>Мақсаты:</b> бұрыш өзгергенде өрнек қалай өзгеретінін көру.</p><p><b>Құралдары:</b> полярлық координаттар, √n.</p><p><b>Барысы:</b> n-ші нүкте: r = c·√n, θ = n·бұрыш.</p><p><b>Қорытынды:</b> тек алтын бұрышта нүктелер тығыз әрі бос орынсыз орналасады, табиғатта да солай.</p></article>
+<article class="card rv"><h3>3. Хаос ойыны: Серпинский үшбұрышы</h3><canvas id="ch" width="320" height="320"></canvas><label for="kv">Төбе саны</label><select id="kv"><option>3</option><option>4</option><option>5</option><option>6</option></select><p><button id="cb">▶ Қосу / тоқтату</button></p>
+<p><b>Мақсаты:</b> кездейсоқтықтан тәртіп шығатынын көрсету.</p><p><b>Құралдары:</b> кездейсоқ таңдау, canvas.</p><p><b>Барысы:</b> нүкте әр қадамда кездейсоқ төбеге қарай жартылай жылжиды.</p><p><b>Қорытынды:</b> 3 төбеде фрактал пайда болады, ал басқа жағдайда өрнек өзгереді.</p></article></div>
+</main>
+<footer><p>© 2026 MathLAB · Математика виртуал зертханасы · Веб-дизайн тобы</p></footer>
+<div id="toast"></div><script src="js/app.js"></script>
+<script>
+
+(()=>{const c=$('#mc'),g=c.getContext('2d'),S=c.width;let n=0,k=0,on=0,d=0;
+function l(){if(!on)return;for(let i=0;i<300;i++){const x=Math.random(),y=Math.random(),ins=x*x+y*y<1;n++;ins&&k++;g.fillStyle=ins?'#3ee8a0':'#ff6b8b';g.fillRect(x*S,y*S,2,2)}const p=4*k/n;$('#mr').innerHTML=`n=${n} · π ≈ <b>${p.toFixed(5)}</b> · қате ${Math.abs(p-Math.PI).toFixed(5)}`;if(n>3000&&!d){d=1;addXP(10,'Монте-Карло')}requestAnimationFrame(l)}
+$('#mb').onclick=()=>{on=!on;$('#mb').textContent=on?'⏸ Тоқтату':'▶ Бастау';if(on)l()}})();
+(()=>{const c=$('#sf'),g=c.getContext('2d'),W=c.width;function d(){const v=+$('#ang').value,a=v*Math.PI/180;g.clearRect(0,0,W,W);for(let i=1;i<1500;i++){const r=4.1*Math.sqrt(i),t=i*a;g.fillStyle=`hsl(${i/4%360},90%,60%)`;g.beginPath();g.arc(W/2+r*Math.cos(t),W/2+r*Math.sin(t),2.2,0,7);g.fill()}$('#av2').textContent=v.toFixed(3)+'°'}
+$('#ang').oninput=d;$('#gl').onclick=()=>{$('#ang').value=137.508;d();addXP(5,'алтын бұрыш')};d()})();
+(()=>{const c=$('#ch'),g=c.getContext('2d'),W=c.width;let on=0,p,V,r;
+function setup(){const k=+$('#kv').value;r=k==3?.5:k==4?2/3:k==5?.618:.667;V=Array.from({length:k},(_,i)=>[W/2+150*Math.sin(2*Math.PI*i/k),W/2-150*Math.cos(2*Math.PI*i/k)]);g.clearRect(0,0,W,W);p=[W/2,W/2]}
+function l(){for(let i=0;i<400;i++){const v=V[Math.random()*V.length|0];p=[p[0]+(v[0]-p[0])*r,p[1]+(v[1]-p[1])*r];g.fillStyle='#35e0ff';g.fillRect(p[0],p[1],1.4,1.4)}if(on)requestAnimationFrame(l)}
+$('#kv').onchange=setup;$('#cb').onclick=()=>{on=!on;if(on){l();addXP(5,'хаос ойыны')}};setup()})();
+
+</script></body></html>

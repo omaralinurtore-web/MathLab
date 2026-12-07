@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Команда — MathLAB</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="bg"></canvas><div id="glow"></div>
+<header><nav><a class="logo" href="index.html">∑ MathLAB</a><a class="l" href="index.html">Басты бет</a><a class="l" href="theory.html">Теория</a><a class="l" href="graphs.html">Графиктер</a><a class="l" href="calc.html">Калькулятор</a><a class="l" href="solver.html">Шешуші</a><a class="l" href="labs.html">Тәжірибелер</a><a class="l" href="fractal.html">Фрактал</a><a class="l" href="quiz.html">Викторина</a><a class="l on" href="team.html">Команда</a><span class="tag" id="xp"></span><button class="g" id="th" aria-label="Тақырыпты ауыстыру">🌓</button></nav></header>
+<main>
+<h1>👥 Біздің команда</h1><section class="grid"><article class="card tilt rv"><div class="av">С</div><h3>Серік Жалғас Ерланұлы</h3><b>⭐ Тимлид</b><p style="color:var(--mu)">Жұмысты бөледі, мерзімді қадағалайды</p></article><article class="card tilt rv"><div class="av">К</div><h3>Кыдырбай Ислам Темирболатович</h3><b>Дизайнер</b><p style="color:var(--mu)">Түс палитрасы, қаріп, макет</p></article><article class="card tilt rv"><div class="av">М</div><h3>Мусалимов Муслим</h3><b>Верстальщик (HTML/CSS)</b><p style="color:var(--mu)">Семантика, адаптивтілік</p></article><article class="card tilt rv"><div class="av">Е</div><h3>Ердаулет Тасжарган</h3><b>JavaScript әзірлеушісі</b><p style="color:var(--mu)">Графиктер, калькулятор, фрактал</p></article><article class="card tilt rv"><div class="av">Қ</div><h3>Құттыбай Нұрбақыт Сәулебекұлы</h3><b>Контент-менеджер</b><p style="color:var(--mu)">Формулалар, сұрақтар, мәтіндер</p></article></section>
+<h2>Жоба кезеңдері</h2><ol class="card"><li>Тақырыпты талдау және рөлдерді бөлу</li><li>Құрылым мен дизайн макеті</li><li>HTML беттері</li><li>CSS және адаптивтілік</li><li>JavaScript интерактивтері және тестілеу</li><li>Жобаны қорғау</li></ol>
+<h2>Байланыс</h2><form class="card" id="cf" style="max-width:560px"><label for="cn">Аты-жөнің</label><input id="cn"><label for="cm">Email</label><input id="cm" type="email"><label for="ct">Хабарлама</label><textarea id="ct" rows="4"></textarea><p><button type="submit">Жіберу</button> <span id="cr"></span></p></form>
+</main>
+<footer><p>© 2026 MathLAB · Математика виртуал зертханасы · Веб-дизайн тобы</p></footer>
+<div id="toast"></div><script src="js/app.js"></script>
+<script>
+
+$('#cf').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#cm').value.trim(),t=$('#ct').value.trim();
+if(n.length<2||!/^\S+@\S+\.\S+$/.test(m)||t.length<5){$('#cr').textContent='❌ Барлық өрісті дұрыс толтыр';return}
+try{localStorage['msg'+Date.now()]=JSON.stringify({n,m,t})}catch{}$('#cr').textContent='✅ Рахмет, '+n+'! Хабарлама сақталды.';e.target.reset();confetti();addXP(5,'байланыс')};
+
+</script></body></html>

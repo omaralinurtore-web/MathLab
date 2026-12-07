@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Калькулятор — MathLAB</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="bg"></canvas><div id="glow"></div>
+<header><nav><a class="logo" href="index.html">∑ MathLAB</a><a class="l" href="index.html">Басты бет</a><a class="l" href="theory.html">Теория</a><a class="l" href="graphs.html">Графиктер</a><a class="l on" href="calc.html">Калькулятор</a><a class="l" href="solver.html">Шешуші</a><a class="l" href="labs.html">Тәжірибелер</a><a class="l" href="fractal.html">Фрактал</a><a class="l" href="quiz.html">Викторина</a><a class="l" href="team.html">Команда</a><span class="tag" id="xp"></span><button class="g" id="th" aria-label="Тақырыпты ауыстыру">🌓</button></nav></header>
+<main>
+<h1>🧮 Ғылыми калькулятор</h1>
+<div class="grid two" style="grid-template-columns:2fr 1fr;align-items:start"><div class="card"><label for="in">Өрнек (пернетақтадан да жазуға болады)</label><input id="in" placeholder="2*sin(30)+sqrt(16)" style="font-size:22px">
+<div class="big" id="out" style="text-align:right;min-height:1.2em;margin:10px 0">0</div>
+<p><button class="g" id="dg">RAD</button> <button class="g" id="mp">M+</button> <button class="g" id="mr">MR</button> <button class="g" id="mc">MC</button> <span id="mm" style="color:var(--mu)"></span></p><div class="keys" id="keys"></div></div>
+<div class="card"><h3>Тарих</h3><div id="hist" style="color:var(--mu)">Әзірге бос. Бірінші есепті шығар.</div></div></div>
+</main>
+<footer><p>© 2026 MathLAB · Математика виртуал зертханасы · Веб-дизайн тобы</p></footer>
+<div id="toast"></div><script src="js/app.js"></script>
+<script>
+
+const inp=$('#in'),out=$('#out');let deg=0,ans=0,mem=0,hist=[];
+const K=['sin(','cos(','tan(','ln(','log(','7','8','9','(',')','sqrt(','4','5','6','*','/','^','1','2','3','+','-','pi','0','.','fact(','ANS','⌫','C','='];
+$('#keys').innerHTML=K.map(k=>`<button class="${/[=*\/^+\-]/.test(k)&&k.length==1?'op':''}" data-k="${k}">${k}</button>`).join('');
+function calc(){try{F.k=deg?Math.PI/180:1;const r=+compile(inp.value,[])().toPrecision(12);if(!isFinite(r))throw 0;ans=r;out.textContent=r;hist.unshift(inp.value+' = '+r);$('#hist').innerHTML=hist.slice(0,12).map(h=>`<div class="step" style="cursor:pointer">${h}</div>`).join('');$$('#hist .step').forEach(s=>s.onclick=()=>inp.value=s.textContent.split(' = ')[0]);if(hist.length==5)addXP(10,'5 есеп шығарылды')}catch{out.textContent='Қате';out.style.color='var(--c)';setTimeout(()=>out.style.color='',800)}}
+$$('#keys button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=='=')calc();else if(k=='C'){inp.value='';out.textContent='0'}else if(k=='⌫')inp.value=inp.value.slice(0,-1);else if(k=='ANS')inp.value+=ans;else inp.value+=k;inp.focus()});
+inp.onkeydown=e=>{if(e.key=='Enter')calc()};
+$('#dg').onclick=()=>{deg=!deg;$('#dg').textContent=deg?'DEG':'RAD'};
+$('#mp').onclick=()=>{mem+=ans;$('#mm').textContent='M='+mem};$('#mr').onclick=()=>inp.value+=mem;$('#mc').onclick=()=>{mem=0;$('#mm').textContent=''};
+
+</script></body></html>

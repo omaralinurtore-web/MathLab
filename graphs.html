@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Графиктер — MathLAB</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="bg"></canvas><div id="glow"></div>
+<header><nav><a class="logo" href="index.html">∑ MathLAB</a><a class="l" href="index.html">Басты бет</a><a class="l" href="theory.html">Теория</a><a class="l on" href="graphs.html">Графиктер</a><a class="l" href="calc.html">Калькулятор</a><a class="l" href="solver.html">Шешуші</a><a class="l" href="labs.html">Тәжірибелер</a><a class="l" href="fractal.html">Фрактал</a><a class="l" href="quiz.html">Викторина</a><a class="l" href="team.html">Команда</a><span class="tag" id="xp"></span><button class="g" id="th" aria-label="Тақырыпты ауыстыру">🌓</button></nav></header>
+<main>
+<h1>📈 График зертханасы</h1>
+<div class="grid two" style="grid-template-columns:minmax(260px,1fr) 3fr;align-items:start">
+<div class="card"><label for="f1">f₁(x)</label><input id="f1" value="a*sin(x)"><label for="f2">f₂(x)</label><input id="f2" value="cos(a*x)/2"><label for="f3">f₃(x)</label><input id="f3" value="">
+<label for="a">a параметрі: <b id="av">1</b></label><input id="a" type="range" min="-5" max="5" step="0.05" value="1">
+<p><button id="pl">▶ Анимация</button> <button class="g" id="ex">📷 PNG</button></p>
+<label><input type="checkbox" id="dv" style="width:auto"> Туынды (штрихпен)</label><p id="err" style="color:var(--c)"></p><label>Дайын мысалдар</label><div id="pre"></div></div>
+<div><canvas id="cv" width="1000" height="640" style="width:100%"></canvas><p style="color:var(--mu);font-size:14px">Тінтуірді жылжыт: нүктелер мен мәндер көрінеді. Дөңгелек: масштаб. Сүйреу: жылжыту. Өрнектер: sin, cos, tan, sqrt, abs, ln, log, exp, pi, ^</p></div></div>
+</main>
+<footer><p>© 2026 MathLAB · Математика виртуал зертханасы · Веб-дизайн тобы</p></footer>
+<div id="toast"></div><script src="js/app.js"></script>
+<script>
+
+const cv=$('#cv'),g=cv.getContext('2d');let V={x:0,y:0,s:60},A=1,M=null,fs=[],run=0,drag=null;const cols=['#35e0ff','#ff6b8b','#3ee8a0'];
+const X=x=>cv.width/2+(x-V.x)*V.s,Y=y=>cv.height/2-(y-V.y)*V.s;
+function parse(){$('#err').textContent='';fs=['f1','f2','f3'].map(i=>{const v=$('#'+i).value.trim();if(!v)return null;try{const f=compile(v,['x','a']);f(0,0);return f}catch(e){$('#err').textContent='Қате ('+i+'): '+e.message;return null}})}
+function draw(){const W=cv.width,H=cv.height;g.clearRect(0,0,W,H);const dk=document.documentElement.dataset.theme!='light',gc=dk?'#ffffff1c':'#10224d1c',tc=dk?'#b8c6ee':'#2a3a66';
+const raw=80/V.s,p=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(m=>m*p).find(s=>s>=raw);g.font='12px sans-serif';g.lineWidth=1;
+for(let x=Math.floor((V.x-W/2/V.s)/st)*st;x<=V.x+W/2/V.s;x+=st){g.strokeStyle=Math.abs(x)<st/1e3?tc:gc;g.beginPath();g.moveTo(X(x),0);g.lineTo(X(x),H);g.stroke();g.fillStyle=tc;g.fillText(+x.toFixed(6),X(x)+3,Y(0)+14)}
+for(let y=Math.floor((V.y-H/2/V.s)/st)*st;y<=V.y+H/2/V.s;y+=st){g.strokeStyle=Math.abs(y)<st/1e3?tc:gc;g.beginPath();g.moveTo(0,Y(y));g.lineTo(W,Y(y));g.stroke();g.fillStyle=tc;if(Math.abs(y)>st/1e3)g.fillText(+y.toFixed(6),X(0)+4,Y(y)-3)}
+fs.forEach((f,i)=>{if(!f)return;[0,1].forEach(dv=>{if(dv&&!$('#dv').checked)return;g.strokeStyle=cols[i];g.lineWidth=dv?1.5:3;g.setLineDash(dv?[6,5]:[]);g.beginPath();let pen=0,py=0;
+for(let px=0;px<=W;px+=1.5){const x=V.x+(px-W/2)/V.s,y=dv?(f(x+1e-5,A)-f(x-1e-5,A))/2e-5:f(x,A),sy=Y(y);if(!isFinite(y)||(pen&&Math.abs(sy-py)>H*2)){pen=0;py=sy;continue}pen?g.lineTo(px,sy):g.moveTo(px,sy);pen=1;py=sy}g.stroke()})});g.setLineDash([]);
+if(M){const x=V.x+(M.x-W/2)/V.s;g.strokeStyle='#fff7';g.beginPath();g.moveTo(M.x,0);g.lineTo(M.x,H);g.stroke();let t='x='+x.toFixed(2);fs.forEach((f,i)=>{if(!f)return;const y=f(x,A);if(isFinite(y)){g.fillStyle=cols[i];g.beginPath();g.arc(M.x,Y(y),6,0,7);g.fill();t+='   f'+(i+1)+'='+y.toFixed(3)}});g.fillStyle=tc;g.font='bold 15px sans-serif';g.fillText(t,10,H-12)}}
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
+cv.onpointerdown=e=>{drag=pos(e);cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>drag=null;
+cv.onpointermove=e=>{const p=pos(e);if(drag){V.x-=(p.x-drag.x)/V.s;V.y+=(p.y-drag.y)/V.s;drag=p}M=p;draw()};cv.onpointerleave=()=>{M=null;draw()};
+cv.onwheel=e=>{e.preventDefault();const p=pos(e),wx=V.x+(p.x-cv.width/2)/V.s,wy=V.y-(p.y-cv.height/2)/V.s;V.s*=e.deltaY<0?1.15:1/1.15;V.x=wx-(p.x-cv.width/2)/V.s;V.y=wy+(p.y-cv.height/2)/V.s;draw()};
+['f1','f2','f3'].forEach(i=>$('#'+i).oninput=()=>{parse();draw()});
+$('#dv').onchange=draw;$('#a').oninput=()=>{A=+$('#a').value;$('#av').textContent=A;draw()};
+$('#pl').onclick=()=>{run=!run;$('#pl').textContent=run?'⏸ Тоқтату':'▶ Анимация';let t=0;if(run){addXP(3,'анимация');(function l(){if(!run)return;t+=.02;A=5*Math.sin(t);$('#a').value=A;$('#av').textContent=A.toFixed(2);draw();requestAnimationFrame(l)})()}};
+$('#ex').onclick=()=>{const l=document.createElement('a');l.download='graph.png';l.href=cv.toDataURL();l.click();addXP(5,'график сақталды')};
+const P=[['sin(a*x)','cos(a*x)',''],['x^2-a','2*x',''],['a*sin(x)/x','',''],['tan(x)','',''],['sqrt(abs(x))*sin(a*x)','exp(-x^2)*a',''],['x^3-3*x','3*x^2-3','']];
+$('#pre').innerHTML=P.map((p,i)=>`<button class="g" style="margin:3px" data-i="${i}">${p[0]}</button>`).join('');
+$$('#pre button').forEach(b=>b.onclick=()=>{P[b.dataset.i].forEach((v,j)=>$('#f'+(j+1)).value=v);parse();draw()});
+const q=new URLSearchParams(location.search);['f1','f2','f3'].forEach(i=>{if(q.get(i)!==null)$('#'+i).value=q.get(i)});
+parse();draw();
+
+</script></body></html>

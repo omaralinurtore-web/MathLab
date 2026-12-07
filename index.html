@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Басты бет — MathLAB</title><link rel="stylesheet" href="css/style.css"></head>
+<body><canvas id="bg"></canvas><div id="glow"></div>
+<header><nav><a class="logo" href="index.html">∑ MathLAB</a><a class="l on" href="index.html">Басты бет</a><a class="l" href="theory.html">Теория</a><a class="l" href="graphs.html">Графиктер</a><a class="l" href="calc.html">Калькулятор</a><a class="l" href="solver.html">Шешуші</a><a class="l" href="labs.html">Тәжірибелер</a><a class="l" href="fractal.html">Фрактал</a><a class="l" href="quiz.html">Викторина</a><a class="l" href="team.html">Команда</a><span class="tag" id="xp"></span><button class="g" id="th" aria-label="Тақырыпты ауыстыру">🌓</button></nav></header>
+<main>
+<section class="rv" style="text-align:center;padding:36px 0"><span class="tag">Математика · зертхана · интерактив</span>
+<h1>Математиканы <span id="ty" style="color:var(--b)"></span>|</h1>
+<p style="color:var(--mu);max-width:680px;margin:auto">Формулалар, графиктер, калькулятор, фракталдар және ойындар бір жерде. Тәжірибе жаса, есеп шеш, XP жинап деңгейіңді көтер.</p>
+<p><a class="btn" href="graphs.html">График салу</a> <a class="btn g" href="quiz.html">Викторинаны бастау</a></p></section>
+<section class="grid rv"><div class="card"><div class="big" data-c="9">0</div>бет</div><div class="card"><div class="big" data-c="22">0</div>формула</div><div class="card"><div class="big" data-c="14">0</div>викторина сұрағы</div><div class="card"><div class="big" data-c="6">0</div>интерактив құрал</div></section>
+<h2>Зертхана бөлімдері</h2><section class="grid"><a href="theory.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">📚</div><h3>Теория</h3><p style="color:var(--mu)">Формулалар анықтамалығы: іздеу, санат, бір басып көшіру</p></div></a><a href="graphs.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">📈</div><h3>Графиктер</h3><p style="color:var(--mu)">Параметрлі функциялар, анимация, туынды, масштабтау</p></div></a><a href="calc.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">🧮</div><h3>Калькулятор</h3><p style="color:var(--mu)">Ғылыми калькулятор: DEG/RAD, тарих, жад, пернетақта</p></div></a><a href="solver.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">🧠</div><h3>Шешуші</h3><p style="color:var(--mu)">Квадрат теңдеу, жүйе, ЕҮОБ/ЕКОЕ қадам-қадаммен</p></div></a><a href="labs.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">🔬</div><h3>Тәжірибелер</h3><p style="color:var(--mu)">Монте-Карло π, күнбағыс спиралі, Серпинский үшбұрышы</p></div></a><a href="fractal.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">🌀</div><h3>Фрактал</h3><p style="color:var(--mu)">Мандельброт және Жюлиа жиындарына терең үңілу</p></div></a><a href="quiz.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">🎯</div><h3>Викторина</h3><p style="color:var(--mu)">Таймер, серия, ұпай, деңгей жүйесі</p></div></a><a href="team.html" style="text-decoration:none;color:inherit"><div class="card tilt rv"><div style="font-size:34px">👥</div><h3>Команда</h3><p style="color:var(--mu)">Топ мүшелері мен байланыс формасы</p></div></a></section>
+<h2>Күннің есебі</h2><section class="card rv" style="max-width:520px"><p class="fm" id="dq" style="cursor:default"></p><input id="da" type="number" placeholder="Жауабың"><p><button id="db">Тексеру</button> <span id="dr"></span></p><p style="color:var(--mu);font-size:14px">Жаңа есеп күн сайын өзгереді. Дұрыс шешсең +20 XP.</p></section>
+</main>
+<footer><p>© 2026 MathLAB · Математика виртуал зертханасы · Веб-дизайн тобы</p></footer>
+<div id="toast"></div><script src="js/app.js"></script>
+<script>
+
+const W=['оқы','сал','есепте','зертте','ойна'];let wi=0,ci=0,del=0;
+(function t(){const e=$('#ty'),w=W[wi];e.textContent=w.slice(0,ci);if(!del&&ci++==w.length){del=1;return setTimeout(t,1200)}if(del&&--ci<0){del=0;ci=0;wi=(wi+1)%W.length}setTimeout(t,del?60:110)})();
+$$('[data-c]').forEach(e=>{const n=+e.dataset.c;let v=0;const s=setInterval(()=>{e.textContent=++v;if(v>=n)clearInterval(s)},900/n)});
+const d=new Date(),sd=d.getFullYear()*372+d.getMonth()*31+d.getDate(),a=sd%17+12,b=sd%7+3,c=sd%50+5,ans=a*b+c;
+$('#dq').textContent=a+' × '+b+' + '+c+' = ?';
+$('#db').onclick=()=>{if(+$('#da').value===ans){$('#dr').textContent='✅ Дұрыс!';let s='';try{s=localStorage.dd}catch{}if(s!=sd){try{localStorage.dd=sd}catch{}addXP(20,'күннің есебі');confetti()}}else $('#dr').textContent='❌ Қайта көр'};
+
+</script></body></html>
